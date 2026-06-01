@@ -1,0 +1,439 @@
+/* ===== METRO REDUX NAVIGATOR ===== */
+/* Тёмная тема в стиле вселенной Metro */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #0a0a0a;
+    --dark: #141414;
+    --gray: #1e1e1e;
+    --light-gray: #2a2a2a;
+    --red: #cc0000;
+    --red-dark: #990000;
+    --white: #f0f0f0;
+    --text-muted: #aaaaaa;
+}
+
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background-color: var(--black);
+    background-image: radial-gradient(circle at 10% 20%, rgba(204, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0) 80%);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== ШАПКА ===== */
+header {
+    background-color: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(5px);
+    padding: 20px 0;
+    border-bottom: 2px solid var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--red);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--white);
+    font-weight: normal;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 25px;
+    padding: 8px 0;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+nav a.active {
+    color: var(--red);
+    border-bottom: 2px solid var(--red);
+}
+
+/* ===== ГЕРОЙ-БЛОК ===== */
+.hero {
+    height: 550px;
+    background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 100%), url('images/hero-bg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 64px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    font-size: 22px;
+    margin-bottom: 30px;
+    color: var(--text-muted);
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    display: inline-block;
+    background-color: var(--red);
+    color: var(--white);
+    padding: 14px 42px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: all 0.3s;
+    font-size: 16px;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(204, 0, 0, 0.3);
+}
+
+.btn-small {
+    display: inline-block;
+    background-color: var(--red);
+    color: var(--white);
+    padding: 10px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.btn-small:hover {
+    background-color: var(--red-dark);
+    transform: translateY(-2px);
+}
+
+.btn-back {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--red);
+    padding: 12px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: all 0.3s;
+    border: 2px solid var(--red);
+}
+
+.btn-back:hover {
+    background-color: var(--red);
+    color: var(--white);
+}
+
+/* ===== ЗАГОЛОВКИ ===== */
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 60px 0 30px;
+    text-align: center;
+    position: relative;
+}
+
+.section-title:after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--red);
+    margin: 15px auto 0;
+}
+
+/* ===== КАРТОЧКИ ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 40px 0 60px;
+}
+
+.card {
+    background: var(--gray);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 1px solid rgba(204, 0, 0, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    border-color: var(--red);
+}
+
+.card-image {
+    height: 200px;
+    background-color: var(--dark);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--red);
+}
+
+.card p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* ===== СТРАНИЦЫ ===== */
+.page-header {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--black) 100%);
+    padding: 60px 0 50px;
+    text-align: center;
+    border-bottom: 1px solid rgba(204, 0, 0, 0.3);
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: var(--red);
+}
+
+.page-header p {
+    font-size: 20px;
+    color: var(--text-muted);
+}
+
+/* ===== ВИДЕО ===== */
+.video-container {
+    margin: 50px 0;
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== ТАБЛИЦЫ ===== */
+.table-container {
+    overflow-x: auto;
+    margin: 40px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--gray);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background-color: var(--dark);
+    color: var(--red);
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--light-gray);
+    color: var(--white);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: rgba(204, 0, 0, 0.05);
+}
+
+/* ===== ЧЕК-ЛИСТ ===== */
+.checklist {
+    background: var(--gray);
+    padding: 30px;
+    border-radius: 12px;
+    margin: 40px 0;
+    border-left: 4px solid var(--red);
+}
+
+.checklist h3 {
+    color: var(--red);
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.checklist-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+}
+
+.checklist-item:before {
+    content: "▶";
+    color: var(--red);
+    margin-right: 15px;
+    font-size: 12px;
+}
+
+/* ===== БЛОК МОРАЛИ ===== */
+.moral-block {
+    background: linear-gradient(135deg, var(--dark) 0%, #0a0a0a 100%);
+    border-radius: 12px;
+    padding: 35px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid var(--red);
+}
+
+.moral-block h2 {
+    color: var(--red);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.moral-formula {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--red);
+    margin: 25px 0;
+}
+
+/* ===== ФУТЕР ===== */
+footer {
+    background-color: var(--dark);
+    padding: 40px 0;
+    margin-top: 80px;
+    text-align: center;
+    border-top: 1px solid rgba(204, 0, 0, 0.3);
+}
+
+footer p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+footer .red {
+    color: var(--red);
+    margin-top: 10px;
+}
+
+/* ===== АДАПТАЦИЯ ===== */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav a {
+        margin: 0 12px;
+    }
+    
+    .hero h1 {
+        font-size: 40px;
+    }
+    
+    .hero p {
+        font-size: 18px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .page-header h1 {
+        font-size: 36px;
+    }
+    
+    .moral-block h2 {
+        font-size: 24px;
+    }
+    
+    .moral-formula {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+    
+    .btn {
+        padding: 12px 30px;
+    }
+    
+    .card h3 {
+        font-size: 20px;
+    }
+    
+    th, td {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
